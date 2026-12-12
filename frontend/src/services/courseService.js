@@ -1,9 +1,9 @@
-import axios from "axios";
-
-const API_URL = "http://localhost:5000/api/courses";
+import api from "./api";
 
 export const getCourses = async () => {
-  const response = await axios.get(API_URL);
+  const response = await api.get(
+    "/courses"
+  );
 
   return response.data;
 };

@@ -8,33 +8,36 @@ import CourseCard from "../components/CourseCard";
 import { getCourses } from "../services/courseService";
 
 function HomePage() {
-
   const [courses, setCourses] = useState([]);
 
-  useEffect(() => {
+  const [loading, setLoading] = useState(true);
 
+  const [error, setError] = useState("");
+
+  useEffect(() => {
     const fetchCourses = async () => {
       try {
-
         const data = await getCourses();
 
         setCourses(data);
-
       } catch (error) {
+        console.error(
+          "Failed to fetch courses:",
+          error
+        );
 
-        console.log(error);
-
+        setError("Failed to load courses");
+      } finally {
+        setLoading(false);
       }
     };
 
     fetchCourses();
-
   }, []);
 
   return (
     <div
-      className="d-flex flex-column"
-      style={{ minHeight: "100vh" }}
+      className="d-flex flex-column min-vh-100"
     >
       <Navbar />
 
@@ -42,24 +45,50 @@ function HomePage() {
         <Hero />
 
         <div className="container mt-5">
-
           <h2 className="mb-4">
             Featured Courses
           </h2>
 
-          <div className="row">
+          {/* Loading State */}
 
-            {courses.map((course) => (
+          {loading && (
+            <div className="text-center py-5">
+              <h3>Loading Courses...</h3>
+            </div>
+          )}
 
-              <CourseCard
-                key={course.id}
-                course={course}
-              />
+          {/* Error State */}
 
-            ))}
+          {error && (
+            <div className="alert alert-danger">
+              {error}
+            </div>
+          )}
 
-          </div>
+          {/* Empty State */}
 
+          {!loading &&
+            !error &&
+            courses.length === 0 && (
+              <div className="alert alert-info">
+                No Courses Available
+              </div>
+            )}
+
+          {/* Courses Section */}
+
+          {!loading &&
+            !error &&
+            courses.length > 0 && (
+              <div className="row">
+                {courses.map((course) => (
+                  <CourseCard
+                    key={course.id}
+                    course={course}
+                  />
+                ))}
+              </div>
+            )}
         </div>
       </main>
 
