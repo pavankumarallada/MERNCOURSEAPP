@@ -7,3 +7,11 @@ export const getCourses = async () => {
 
   return response.data;
 };
+
+export const getCourseById = async (id) => {
+
+  const response =
+    await api.get(`/courses/${id}`);
+
+  return response.data;
+};
