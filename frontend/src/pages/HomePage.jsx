@@ -7,6 +7,9 @@ import CourseCard from "../components/CourseCard";
 
 import { getCourses } from "../services/courseService";
 
+import Loading from "../components/Loading";
+import ErrorMessage from "../components/ErrorMessage";
+
 function HomePage() {
   const [courses, setCourses] = useState([]);
 
@@ -51,19 +54,11 @@ function HomePage() {
 
           {/* Loading State */}
 
-          {loading && (
-            <div className="text-center py-5">
-              <h3>Loading Courses...</h3>
-            </div>
-          )}
+          {loading && <Loading />}
 
           {/* Error State */}
 
-          {error && (
-            <div className="alert alert-danger">
-              {error}
-            </div>
-          )}
+          {error && (<ErrorMessage   message={error} />)}
 
           {/* Empty State */}
 

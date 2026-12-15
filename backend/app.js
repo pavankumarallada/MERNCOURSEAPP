@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 
 import courseRoutes from "./routes/courseRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
 
@@ -16,5 +17,6 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/courses", courseRoutes);
+app.use("/api/auth",authRoutes);
 
 export default app;

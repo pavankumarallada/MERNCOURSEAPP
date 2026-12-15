@@ -5,6 +5,9 @@ import { useParams } from "react-router-dom";
 import { getCourseById }
 from "../services/courseService";
 
+import Loading from "../components/Loading";
+import ErrorMessage from "../components/ErrorMessage";
+
 function CourseDetailsPage() {
 
   const { id } = useParams();
@@ -45,29 +48,16 @@ function CourseDetailsPage() {
   }, [id]);
 
   if (loading) {
-    return (
-      <div className="container mt-5">
-        <h2>
-          Loading Course...
-        </h2>
-      </div>
-    );
-  }
+  return <Loading />;
+}
 
-  if (error) {
-    return (
-      <div className="container mt-5">
-
-        <div className=
-        "alert alert-danger">
-
-          {error}
-
-        </div>
-
-      </div>
-    );
-  }
+ if (error) {
+  return (
+    <ErrorMessage
+      message={error}
+    />
+  );
+}
 
   return (
    <div className="container mt-5">
